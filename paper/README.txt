@@ -1,0 +1,5 @@
+Arbitrarily small perturbations make reachability from a transverse disk decidable for every Reeb flow on a closed three-manifold, and locally so for a Turing-complete Euler flow
+Seth Douglas and Nidhal Mghirbi
+Version 1.0.0, December 2026
+
+For every computable contact form on a closed three-manifold with a computable atlas, every computable disk transverse to its Reeb flow and every finite union of rational coordinate boxes, an algorithm constructs arbitrarily small perturbations of the form that put every rational point of the disk on a periodic orbit, and a second algorithm decides for all these points whether the orbit enters the boxes. A positive multiple of the new Reeb field is steady Euler for a metric C^k-close to the original one with the same volume form, and the same holds for nowhere vanishing Beltrami flows with a nonzero constant factor. For a computable three-sphere realization of the Cardona–Miranda–Peralta-Salas–Presas simulator, a localized Hamiltonian achieves the decision for all the encoded inputs while leaving the field unchanged near the inputs and the original halting region.

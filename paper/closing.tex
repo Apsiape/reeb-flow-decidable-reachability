@@ -1,0 +1,36 @@
+\section{Closing a cycle without changing the earlier ones}\label{sec:local}
+
+Work on a disk $D$ with $\omega=dx\wedge dy$. Extend a computably smooth area-preserving diffeomorphism $f$, compactly supported in an open rational square $W\Subset D$, by the identity to the plane. The geometric problem is to change $f$ so that each rational point of $W$ has a periodic orbit whose \emph{other} points are rational too.
+
+\paragraph{Coordinates in which an arrow is linear data.}
+Use mixed coordinates $(x,v)$ and a smooth function $S$ supported compactly in $W$. Define $\Psi_S(x,y)=(u,v)$ by
+\begin{equation}\label{eq:gen}
+ y=v+S_x(x,v),\qquad u=x+S_v(x,v).
+\end{equation}
+If $\|S_{xv}\|_\infty<1/2$, the first right-hand side is strictly increasing in $v$, is onto, and has derivative greater than $1/2$. The inverse equations have the same properties in $x$ at fixed $v$. This defines a diffeomorphism, computable whenever $S$ and its derivatives are computable. For example the iteration $v\mapsto y-S_x(x,v)$ is a contraction of ratio at most $1/2$ with a bounded initial discrepancy. Implicit differentiation gives each higher derivative by a division with the same lower bound. Taking exterior derivatives of $d(xv+S)=y\,dx+u\,dv$ gives $du\wedge dv=dx\wedge dy$.
+
+Conversely, for an area-preserving map $(x,y)\mapsto(u,v)$ sufficiently close to the identity in $C^1$, $(x,y)\mapsto(x,v)$ is a diffeomorphism. In these coordinates the one-form $(y-v)\,dx+(u-x)\,dv$ is closed by preservation of area. Integrate it on the plane, normalizing its primitive to vanish in the unbounded exterior. If the map is supported compactly in $W$, its moved points and their images belong to $W$. The mixed coordinate uses one coordinate of each, so the form is supported in a smaller closed square inside $W$. Its primitive vanishes outside that square by connectedness of the exterior. This recovers $S$. Inversion in the mixed variable, integration along line segments from a fixed exterior point, and differentiation show that $S$ depends continuously on the diffeomorphism in the smooth topology: on compact boxes the inverse derivatives have denominators bounded away from zero, and integration bounds the undifferentiated primitive by a fixed length times the norm of the form.
+
+Keep $f$ fixed and vary $F=\Psi_S\circ f$. To require $F(a)=b'$ with $f(a)=(x,y)$ and $b'=(u,v)$ is exactly to require
+\begin{equation}\label{eq:arrow}
+ \nabla S(x,v)=(y-v,u-x).
+\end{equation}
+The site $(x,v)$ depends only on the arrow and $f$. For distinct sources of arrows of an actual $F$, the sites are distinct by injectivity of $f$ and of the mixed-coordinate change. Thus a finite permutation of vertices imposes a list of first derivatives at separated sites.
+
+\begin{lemma}\label{lem:prescribe}
+Suppose $F=\Psi_S\circ f$ has finitely many specified disjoint cycles with union of vertices $E$, and $p\in W\setminus E$. Arbitrarily close to $F$ in the smooth topology there is an area-preserving diffeomorphism supported compactly in $W$ that agrees with $F$ on $E$ and has a cycle through $p$.
+\end{lemma}
+
+\begin{proof}
+Choose a disk $V\Subset W$ about $p$ disjoint from $E$. The localized closing lemma of Asaoka and Irie \cite[Lemma 3.1]{ai} concerns a connected compact surface with one boundary circle, a map equal to the identity near the boundary, and exact difference $F^*\eta-\eta$ for every primitive $d\eta=\omega$. The disk has one boundary circle, and the difference is closed and hence exact on the disk. For any smaller open disk $O$ about $p$ inside $V$, the lemma gives $G$ arbitrarily smoothly close to $F$ with
+\[
+ \operatorname{Per}(G)\cap O\ne\varnothing,\qquad
+ \supp(F^{-1}\circ G)\subset O .
+\]
+This is the support conclusion in the lemma. In particular $G$ agrees with $F$ at every old vertex.
+
+Choose a fixed cutoff supported in $V$ and equal to one in a concentric disk around $p$. For $q$ in that inner disk the linear Hamiltonian generating translation by $p-q$, multiplied by this cutoff, has time-one map $h_q$ sending $q$ to $p$. The segment between them stays in the inner disk. Each finite norm of this Hamiltonian is bounded by a constant times $|p-q|$, since the cutoff is fixed. Its flow and inverse converge to the identity in each finite derivative norm as $q\to p$, by the variational equations. Given a neighborhood of $F$, first shrink $O$ to make all these conjugacies small in the finitely many norms required by continuity of composition, then choose $G$ close enough and a periodic $q\in O$. Now $h_q G h_q^{-1}$ has the desired cycle. It preserves the old arrows because both ends of each arrow lie outside $V$. Every map used is compactly supported in $W$, and the new cycle stays in $W$ by invariance. It misses $E$ by invertibility.
+\end{proof}
+
+\paragraph{Why density of periodic points does not prescribe inputs.}
+A perturbation of the Cantor dynamics can spoil an instruction or change a reachability answer. Decidability of the entire changed language requires more. Even dense periodic points leave room for a given $p$ to be aperiodic. In fact, for an interior $p$ each condition $F^\ell(p)=p$, $\ell\ge1$, defines a closed set with empty interior among smooth area-preserving maps allowing local Hamiltonian changes. To see empty interior, suppose $p$ has least period $d$ dividing $\ell$, and write $A=D(F^d)_p$. At $p$ insert a small area-preserving map fixing $p$ with derivative $L\in\mathrm{SL}(2,\R)$ close to $I$, with support away from the other $d-1$ vertices. Such an $L$ is the exponential of a small trace-zero matrix, whose linear field is generated by a quadratic Hamiltonian. A cutoff localizes it. For the modified map $G$ the derivative at $p$ of $G^\ell$ is $(AL)^{\ell/d}$, by inserting the change before $F$. Choose $L$ arbitrarily near $I$ so this matrix is different from $I$: the traces of matrices whose $(\ell/d)$th power is $I$ form a finite set, whereas trace varies on every open subset of $\mathrm{SL}(2,\R)$. The latter follows, for instance, by multiplying by upper and lower shears and diagonal scalings. Then $G^\ell$ moves points $q$ arbitrarily close to $p$. A small Hamiltonian translation taking $q$ to $p$ conjugates $G$ to a map whose $\ell$th iterate moves $p$. This proves the claim. The union over $\ell$ is meagre. What allows repeated closing at prescribed points is that equation~\eqref{eq:arrow} can be imposed exactly at every later stage.

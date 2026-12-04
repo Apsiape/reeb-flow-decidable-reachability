@@ -1,0 +1,103 @@
+\section{Certified computation on a closed three-manifold}\label{sec:certified}
+
+This section fixes conventions and collects the finite certificates used in the proof of Theorem~\ref{th:general}. All of them are strict inequalities, so a search can confirm them without testing equality of real numbers.
+
+\paragraph{The atlas.}
+The manifold $M$ is given by finitely many charts $\kappa_i\colon M_i\to B_i$ onto open rational boxes $B_i\subset\R^3$ and closed rational boxes $K_i\subset\operatorname{int}K_i^+$, $K_i^+\subset B_i$, such that the sets $\kappa_i^{-1}(\operatorname{int}K_i)$ cover $M$, each overlap $\kappa_i(M_i\cap M_l)$ is the union of a computable sequence of open rational boxes, and the transition maps are computably smooth there. A point is named by an index $i$ and its coordinates in $B_i$. A function, form, field or metric is computable if, for each chart, each closed rational box inside $B_i$ and each partial derivative of each component, one can compute rational polynomials approximating that derivative uniformly on the box to any requested accuracy. A map from a closed rational box, a closed disk, a circle or a product of these into $M$ is computable if finitely many closed rational pieces of its domain are each mapped into one chart with computable coordinate expression. The input disk $\sigma$ is computable in this sense on a closed disk of radius $\varrho'>1$ inside its domain, each piece being mapped into some $\kappa_i^{-1}(\operatorname{int}K_i)$. Sums, products, compositions, quotients by functions certified to be positive on a compact set and inverses of matrices with certified nonzero determinant preserve computability, uniformly in names.
+
+The Reeb field of a computable contact form $b$ is computable. It is the unique field with $\iota_{R_b}(b\wedge db)=db$: this field satisfies $\iota_{R_b}db=\iota_{R_b}\iota_{R_b}(b\wedge db)=0$, hence $db=b(R_b)\,db$, so $b(R_b)=1$. In a chart this amounts to dividing the components of $db$ by the coefficient of $b\wedge db$. A computable adapted metric exists: apply formula~\eqref{eq:metric} with $\beta=b$, $Y=R_b$, $s=1$, $\Omega=b\wedge db$ and with the computable metric $\sum_i\psi_i\kappa_i^*(dx_1^2+dx_2^2+dx_3^2)$ in place of $g$, where the functions $\psi_i$ are defined next. The verification after~\eqref{eq:metric} gives $g(R_b,\cdot)=b$ and $\operatorname{vol}_g=b\wedge db$.
+
+\paragraph{A computable distance.}
+Choose computable smooth functions $\psi_i\colon M\to[0,1]$ supported in $\kappa_i^{-1}(\operatorname{int}K_i^+)$ and equal to one on $\kappa_i^{-1}(K_i)$, as products of the smooth steps of Lemma~E in the box coordinates. If two points $x,y$ have the same values of all $\psi_i$ and $\psi_i\kappa_i$, with $\psi_i\kappa_i$ extended by zero, choose $i$ with $x\in\kappa_i^{-1}(K_i)$. Then $\psi_i(y)=1$, so $y\in M_i$ and $\kappa_i(y)=\kappa_i(x)$. Hence
+\[
+ d_M(x,y)=\sum_i\big(|\psi_i(x)-\psi_i(y)|+|\psi_i(x)\kappa_i(x)-\psi_i(y)\kappa_i(y)|\big)
+\]
+is a metric. It induces the topology of $M$, since a continuous injection of a compact space into a Euclidean space is a homeomorphism onto its image, and it is computable from names.
+
+\begin{lemma}[certified tests]\label{lem:tests}
+The following hold uniformly in names.
+\begin{enumerate}
+\item[(a)] For a computable function on a finite product of closed rational boxes, closed disks and circles, the supremum of its absolute value is computable. Hence a strict upper bound on it is semidecidable, that is, an algorithm halts exactly when the bound holds.
+\item[(b)] For computable forms $b,b'$, a strict bound on $\|b-b'\|_{C^\ell}$, positivity of $b\wedge db/\Omega$, and transversality of $\sigma$ to $R_b$ on $\overline{\mathbb D}$ with a prescribed sign are semidecidable.
+\item[(c)] For computable maps from such sets into $M$, disjointness of their images and containment of an image in a chart domain $M_i$ are semidecidable. So are $x\in U$ for a computable point $x$, and disjointness of a computable image from $\overline U$.
+\item[(d)] For a computable nowhere vanishing field $Z$, the point $\varphi_Z^s(x)$ and the derivatives of $(x,s)\mapsto\varphi_Z^s(x)$ are computable from names of $x$ and $s$, uniformly for $(x,s)$ in a compact parameter set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Approximate the function within $2^{-m}$ by rational polynomials on its pieces. A polynomial has an explicit Lipschitz bound on a compact piece, so the supremum of its absolute value is computable within $2^{-m}$ from a finite grid. As $m$ grows a true strict bound is eventually confirmed. (b) is (a) applied to finitely many component derivatives on the boxes $K_i$, to the coefficient of $b\wedge db$ divided by that of $\Omega$, and to $\det(\partial_1\sigma,\partial_2\sigma,R_b\circ\sigma)$ on the pieces of the disk. (c) Disjointness of compact images is a positive lower bound for $d_M$ on the product of the domains, semidecidable by (a). An image computed in charts $\kappa_l$ lies in $M_i$ if and only if, by compactness, each piece is covered by finitely many of the open rational boxes listed for $\kappa_l(M_l\cap M_i)$ with a positive margin, which enclosures confirm. For $x\in U$, find a box of $U$ whose chart contains $x$, which is semidecidable because overlaps are effectively open, and confirm the strict inequalities of that box. The closure $\overline U$ is the union of the images of the closed boxes under the inverse charts, so the last test is a disjointness test. (d) Let $V$ bound the coordinate speed of $Z$ on every $K_l^+$, and let $r>0$ bound from below the sup-norm distance from $K_l$ to the complement of $K_l^+$ for all $l$. Find $i$ with $x\in\kappa_i^{-1}(\operatorname{int}K_i)$. The coordinate solution stays in $K_i^+$ for $|s|\le r/V$. On such an interval, Picard iteration on subintervals shorter than the reciprocal of a Lipschitz bound computes the flow, and the variational equations give its derivatives, as at the end of the proof of Lemma~E. The error bounds are uniform in the initial point. Repeat from the endpoint in a new chart. Finitely many steps reach any computable time.
+\end{proof}
+
+\paragraph{Trial perturbations.}
+For closed rational boxes $Q^\circ\subset\operatorname{int}Q$, $Q\subset B_i$, let $\chi_{Q^\circ,Q}$ be a product of smooth steps equal to one on $Q^\circ$ and vanishing near $\partial Q$, transported to $M$ by $\kappa_i$ and extended by zero. For a compact set $\Gamma\subset M$, a \emph{trial perturbation relative to $\Gamma$} is a finite sum $\sum_l\chi_{Q^\circ_l,Q_l}\,\kappa_{i_l}^*P_l$, where each $P_l$ is a one-form on $\R^3$ with rational polynomial coefficients and each $\kappa_{i_l}^{-1}(Q_l)$ is disjoint from $\Gamma$. The empty sum is allowed. By Lemma~\ref{lem:tests}(c) these finite objects can be enumerated with their disjointness confirmed.
+
+\begin{lemma}\label{lem:trial}
+Let $\Gamma\subset M$ be compact and $\theta$ a smooth one-form with compact support in $M\setminus\Gamma$. For every $\ell$ and $\epsilon>0$ some trial perturbation relative to $\Gamma$ lies within $\epsilon$ of $\theta$ in $C^\ell$.
+\end{lemma}
+
+\begin{proof}
+Each $x\in\supp\theta$ lies in some $\kappa_i^{-1}(\operatorname{int}K_i)$. Choose closed rational boxes $Q^\circ_x\subset\operatorname{int}Q_x$, $Q_x\subset B_i$, with $\kappa_i(x)\in\operatorname{int}Q^\circ_x$ and $\kappa_i^{-1}(Q_x)\cap\Gamma=\varnothing$. Finitely many of the sets $\kappa_i^{-1}(\operatorname{int}Q^\circ_x)$, with $i$ depending on $x$, cover $\supp\theta$. Take a smooth partition of unity $(\phi_l)$ on a neighborhood of $\supp\theta$ subordinate to them, so that $\theta=\sum_l\phi_l\theta$. The coordinate components of $\phi_l\theta$ are smooth on $Q_l$ with support in $\operatorname{int}Q^\circ_l$. The tensor Bernstein approximation in the proof of Theorem~\ref{th:disk} gives rational polynomial one-forms $P_l$ approximating them on $Q_l$ in $C^\ell$. Since $\chi_{Q^\circ_l,Q_l}=1$ on the support of $\phi_l$, the difference $\chi_{Q^\circ_l,Q_l}P_l-\phi_l\theta$ equals $\chi_{Q^\circ_l,Q_l}(P_l-\phi_l\theta)$, whose $C^\ell$ norm is at most a constant depending on the fixed cutoff and on the transition maps times the polynomial error. The partition of unity enters only this existence argument.
+\end{proof}
+
+\begin{lemma}[translations]\label{lem:translation}
+Let $Q^\circ\subset\operatorname{int}Q$, $Q\subset B_i$, be closed rational boxes, $\chi=\chi_{Q^\circ,Q}$, and $w\in\R^3$. Let $H_w$ be the time-one map of the field equal to $\chi w$ in the coordinates of $\kappa_i$ and to zero off $M_i$.
+\begin{enumerate}
+\item[(i)] $H_w$ is a diffeomorphism with inverse $H_{-w}$, equal to the identity off $\kappa_i^{-1}(Q)$.
+\item[(ii)] If the coordinate segment from $\kappa_i(y)$ to $\kappa_i(y)+w$ lies in $\operatorname{int}Q^\circ$, then $H_w(y)=\kappa_i^{-1}(\kappa_i(y)+w)$.
+\item[(iii)] For each $\ell$ and $A$, $\sup\{\|(H_w)_*b-b\|_{C^\ell}:\|b\|_{C^{\ell+1}}\le A\}\to0$ as $w\to0$.
+\item[(iv)] For a contact form $b$, $R_{(H_w)_*b}=(H_w)_*R_b$, so $\varphi^s_{R_{(H_w)_*b}}=H_w\circ\varphi^s_{R_b}\circ H_w^{-1}$. If $w$ and $b$ are computable, so are $H_w$, $H_{-w}$ and $(H_w)_*b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The field is smooth with compact support, so its flow exists for all times, and the time-one maps of $\pm\chi w$ are inverse to each other. (ii) The segment $s\mapsto\kappa_i(y)+sw$, $0\le s\le1$, solves the equation where $\chi=1$, and stays there. (iii) $H_w$ is the time-$|w|$ map of the field $\chi w/|w|$. The variational equations bound the derivatives of order at most $\ell+1$ of $H_{\pm w}-\mathrm{id}$ by a constant times $|w|$, the constant being independent of the direction of $w$. The components of $(H_w)_*b=(H_{-w})^*b$ are $b_a(H_{-w}x)\,\partial_c(H_{-w})^a(x)$. By the chain rule their difference from those of $b$ has $C^\ell$ norm at most a constant depending on $\ell$, $A$ and the transition maps times $\|H_{-w}-\mathrm{id}\|_{C^{\ell+1}}$. (iv) The pushforward of $R_b$ satisfies $((H_w)_*b)((H_w)_*R_b)=1$ and $\iota_{(H_w)_*R_b}d((H_w)_*b)=(H_w)_*(\iota_{R_b}db)=0$. Computability follows from Lemma~\ref{lem:tests}(d) applied to $\pm\chi w$.
+\end{proof}
+
+\paragraph{Periodic orbits.}
+A periodic orbit of $R_b$ through $x$ with least period $T$ is \emph{nondegenerate} if the map induced by $D\varphi^T(x)$ on $T_xM/\R R_b(x)$ does not have the eigenvalue one. In the coordinates of a disk through $x$ transverse to $R_b$ this map is the derivative of the return map, which preserves the area form $db$, so it lies in $\mathrm{SL}(2,\R)$. Hence nondegeneracy means that its trace differs from $2$.
+
+An \emph{orbit certificate} for a contact form $b$ consists of a chart index $i$, a rational point $c_0\in B_i$, rational vectors $v_1,v_2\in\Q^3$, a closed rational cube $Q=\{|(w,T)-c|_\infty\le r\}\subset\R^2\times(0,\infty)$, a rational $3\times3$ matrix $A$ and a rational $L\in(0,1)$, such that for $(w,T)\in Q$ the point $c_0+w_1v_1+w_2v_2$ lies in $B_i$ and $\varphi_{R_b}^T(\kappa_i^{-1}(c_0+w_1v_1+w_2v_2))$ lies in $M_i$, and the function
+\[
+ \mathcal G(w,T)=\kappa_i\big(\varphi_{R_b}^T(\kappa_i^{-1}(c_0+w_1v_1+w_2v_2))\big)-(c_0+w_1v_1+w_2v_2)
+\]
+satisfies
+\begin{equation}\label{eq:orbitcert}
+ \sup_Q\|I-A\,D\mathcal G\|<L,\qquad \|A\,\mathcal G(c)\|<(1-L)r .
+\end{equation}
+Here $\|\cdot\|$ is the sup norm on $\R^3$ and its operator norm.
+
+\begin{lemma}[orbit certificates]\label{lem:orbitcert}
+\begin{enumerate}
+\item[(a)] For a computable form, orbit certificates can be enumerated with their conditions confirmed. A certificate determines a unique zero $(w_*,T_*)\in Q$ of $\mathcal G$, which is computable. The point $x_*=\kappa_i^{-1}(c_0+w_{*1}v_1+w_{*2}v_2)$ satisfies $\varphi^{T_*}(x_*)=x_*$ and lies on a nondegenerate periodic orbit.
+\item[(b)] Given such a zero, it is semidecidable whether $T_*$ is the least period, that is, whether $\gamma(\vartheta)=\varphi^{\vartheta T_*}(x_*)$ is injective on $\R/\Z$.
+\item[(c)] Let $\Lambda$ be a simple nondegenerate periodic orbit of $R_b$ and $x\in\Lambda$. In every neighborhood of $x$ there is the point $x_*$ of a certificate with $T_*$ the least period, and this certificate, with its injectivity confirmation, stays valid for every form sufficiently close to $b$ in $C^3$. Its zero, and the orbit through it in $C^1$, depend continuously on the form.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions are strict, so Lemma~\ref{lem:tests} confirms them. The map $N(u)=u-A\mathcal G(u)$ has derivative of norm less than $L$ on the convex cube, and $\|N(u)-c\|\le\|N(u)-N(c)\|+\|A\mathcal G(c)\|<Lr+(1-L)r$. So $N$ is a contraction of $Q$ into itself, with a unique fixed point computable by iteration with error $L^jr$. The matrix $A$ is invertible because $\|I-AD\mathcal G\|<1$, so fixed points of $N$ are the zeros of $\mathcal G$. Write $R=R_b(x_*)$ and $\Phi=D\varphi^{T_*}(x_*)$, and identify $v_1,v_2$ with tangent vectors at $x_*$. The columns of $D\mathcal G(w_*,T_*)$ are $(\Phi-I)v_1$, $(\Phi-I)v_2$ and $R$. If $R$ were a combination $a_1v_1+a_2v_2$, then $a_1(\Phi-I)v_1+a_2(\Phi-I)v_2=(\Phi-I)R=0$ and $D\mathcal G$ would be singular. So $v_1,v_2,R$ is a basis. In it $\Phi R=R$ and $\Phi v=Pv+c(v)R$ for $v$ in the span of $v_1,v_2$, where $P$ represents the induced map on $T_{x_*}M/\R R$. Column operations give $\det D\mathcal G=\det(P-I)\det(v_1,v_2,R)$, so $P$ does not have the eigenvalue one. If $T_*$ is $m$ times the least period, $P$ is the $m$th power of the map at the least period, which therefore does not have the eigenvalue one either.
+
+(b) Search for a rational $h\in(0,1/2)$, a cover of $\R/\Z$ by closed arcs such that any two phases at circular distance at most $h$ lie in a common arc, and for each arc a chart containing its image in which one coordinate of $\gamma$ has derivative bounded away from zero. Also confirm a positive lower bound for $d_M(\gamma(\vartheta),\gamma(\vartheta'))$ on the compact set of pairs at circular distance at least $h$. These strict conditions imply injectivity. Conversely, if $\gamma$ is injective, its velocity $T_*R$ never vanishes, so such arcs exist for some $h$ by compactness, and the lower bound holds by compactness and injectivity.
+
+(c) Choose a chart $i$ with $x\in\kappa_i^{-1}(\operatorname{int}K_i)$ and a rational affine plane through a rational point $c_0$ close to $\kappa_i(x)$, with rational directions $v_1,v_2$ spanning a plane transverse to $R_b(x)$. If $c_0$ is close enough to $\kappa_i(x)$, the plane meets $\Lambda$ transversely at a point $x'$ near $x$, and $\mathcal G$ vanishes at the corresponding $(w',T)$, where $T$ is the least period. By the computation in (a) and nondegeneracy, $D\mathcal G(w',T)$ is invertible. Choose $L=1/2$, a rational $A$ close to its inverse and a cube of small radius $r$ about $(w',T)$ on which $\|I-AD\mathcal G\|<1/2$. Then choose a rational centre $c$ so close to $(w',T)$ that $\|A\mathcal G(c)\|<r/2$. The flow on bounded times and its first derivatives depend continuously on the field in $C^1$, hence on the form in $C^2$, so these strict inequalities and those of (b) persist under small changes of the form in $C^3$. The fixed point of the contraction depends continuously on the map, and the orbit then depends continuously on the form in $C^1$.
+\end{proof}
+
+\paragraph{Crossings with the input disk.}
+Let $\gamma\colon\R/\Z\to M$ be a computable injective periodic orbit and let $(\vartheta_i,z_i)$, $0\le i\le q$, be distinct pairs in $\Q/\Z\times(\overline{\mathbb D}\cap\Q^2)$ with $\gamma(\vartheta_i)=\sigma(z_i)$. A \emph{crossing certificate} consists of, for each $i$, a closed rational interval $I_i\subset\R$ of length less than one projecting onto an arc with $\vartheta_i$ in its interior, a closed rational square $S_i$ with $z_i$ in its interior, a chart $\kappa$ containing $\gamma(I_i)$ and $\sigma(S_i\cap\overline{\mathbb D})$, and a rational matrix $B_i$ with
+\begin{equation}\label{eq:crosscert}
+ \sup_{N_i}\|I-B_i\,D\Delta_i\|<1,\qquad N_i=I_i\times(S_i\cap\overline{\mathbb D}),\quad \Delta_i(\vartheta,z)=\kappa(\gamma(\vartheta))-\kappa(\sigma(z)),
+\end{equation}
+the projections of the $N_i$ to $\R/\Z\times\overline{\mathbb D}$ being pairwise disjoint, together with an integer $m$ for which every closed grid cell $G$ of side $2^{-m}$ in $[0,1]\times[-1,1]^2$ passes one of three tests. Either $G$ misses $[0,1]\times\overline{\mathbb D}$, or the part of $G$ over $\overline{\mathbb D}$ lies in the relative interior of the projection of some $N_i$, or $G$ lies in the domain of $\sigma$ and $d_M(\gamma(\vartheta),\sigma(z))$ has a confirmed positive lower bound on $G$. The first two tests are exact rational computations, because the parts of a rational rectangle outside an open rational square are finitely many rational rectangles and $\min|z|^2$ over a rational rectangle is rational.
+
+\begin{lemma}[crossing certificates]\label{lem:crosscert}
+\begin{enumerate}
+\item[(a)] A crossing certificate can be confirmed by a terminating search when it is valid. If it is valid, the pairs $(\vartheta,z)\in\R/\Z\times\overline{\mathbb D}$ with $\gamma(\vartheta)=\sigma(z)$ are exactly the pairs $(\vartheta_i,z_i)$.
+\item[(b)] Let $\gamma_0$ be a simple periodic orbit of a contact form whose Reeb field is transverse to $\sigma$ on $\overline{\mathbb D}$, with crossing pairs $(\vartheta^0_i,z^0_i)$. If $\gamma_j\to\gamma_0$ in $C^1$, $(\vartheta^j_i,z^j_i)\to(\vartheta^0_i,z^0_i)$ and $\gamma_j(\vartheta^j_i)=\sigma(z^j_i)$ for each $i$, then one crossing certificate is valid for $\gamma_j$ and these pairs for all large $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions are strict or exact, so Lemma~\ref{lem:tests} confirms a valid certificate. Suppose $\gamma(\vartheta)=\sigma(z)$ with $z\in\overline{\mathbb D}$. A cell containing $(\vartheta,z)$ cannot pass the first or third test, so $(\vartheta,z)$ lies in some $N_i$, lifted to $I_i$. If $u,u'\in N_i$ are zeros of $\Delta_i$, then $u-u'=(u-B_i\Delta_i(u))-(u'-B_i\Delta_i(u'))$, and the mean value inequality on the convex set $N_i$ gives $\|u-u'\|<\|u-u'\|$ unless $u=u'$. The known zero $(\vartheta_i,z_i)$ is therefore the only one.
+
+(b) At a crossing, $D\Delta_i$ has columns $T\,R(\gamma_0(\vartheta))$, $-\partial_1\sigma$ and $-\partial_2\sigma$, where $T$ is the period, and transversality makes it invertible. A crossing on the rim is a transverse intersection with the extended disk. Hence the crossing pairs are isolated and, by compactness, finite. Choose disjoint products $N_i$ about them with rational data and $\sup_{N_i}\|I-B_iD\Delta_i^0\|\le1/2$, where $\Delta_i^0$ belongs to $\gamma_0$. The remainder, $\R/\Z\times\overline{\mathbb D}$ minus the relative interiors of the projected $N_i$, is compact and contains no crossing, so $d_M(\gamma_0(\vartheta),\sigma(z))\ge2\mu>0$ there. By uniform continuity it is at least $\mu$ on a neighborhood of width $\epsilon_0$ of the remainder inside the domain of $\sigma$. Choose $m$ with $2^{-m}\sqrt3<\epsilon_0$ and every cell meeting $[0,1]\times\overline{\mathbb D}$ inside that domain. For large $j$, the derivative bound holds for $\gamma_j$ on each $N_i$, the distance is at least $\mu/2$ on the neighborhood of the remainder, and $(\vartheta^j_i,z^j_i)$ lies in the relative interior of $N_i$. A cell meeting the remainder lies in its neighborhood and passes the third test. Any other cell meeting $[0,1]\times\overline{\mathbb D}$ meets it in a connected set covered by the disjoint relatively open projections of the $N_i$, hence lies in one of them and passes the second test.
+\end{proof}

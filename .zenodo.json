@@ -1,0 +1,51 @@
+{
+  "title": "Arbitrarily small perturbations make reachability from a transverse disk decidable for every Reeb flow on a closed three-manifold, and locally so for a Turing-complete Euler flow",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-04",
+  "creators": [
+    {
+      "name": "Douglas, Seth",
+      "orcid": "0009-0007-4708-3252"
+    },
+    {
+      "name": "Mghirbi, Nidhal",
+      "orcid": "0009-0005-6534-1118"
+    }
+  ],
+  "description": "Can arbitrarily small perturbations of a conservative flow make its particle queries decidable? Cardona, Miranda, Peralta-Salas and Presas built a steady Euler flow X on a Riemannian three-sphere in which the orbit of an explicit point p_n enters a fixed open set U exactly when program n halts. We show that such perturbations exist for every Reeb flow on a closed three-manifold: given a computable contact form, a computable disk transverse to its Reeb flow and a finite union of rational coordinate boxes, one algorithm outputs contact forms arbitrarily close in every C^k norm, and a second decides for every rational point of the disk whether its forward orbit enters the boxes. The perturbed flow is steady Euler, with the original volume, for a nearby metric, and nowhere vanishing Beltrami flows with a nonzero constant factor are covered too. For a computable realization of the Turing-complete flow, the perturbation can also equal X near all the inputs and the target. The general result trades this locality for generality, and the local one does not follow from it. We do not show that the perturbed flows lose universality under other encodings.",
+  "keywords": [
+    "Reeb flows",
+    "Beltrami fields",
+    "steady Euler flows",
+    "Turing completeness",
+    "decidability",
+    "computable analysis",
+    "closing lemma",
+    "contact geometry",
+    "fluid computers",
+    "robustness"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Apsiape/reeb-flow-decidable-reachability/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24793143",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24816486",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

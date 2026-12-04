@@ -1,0 +1,60 @@
+\section{Realizing the corrected return with the original volume}\label{sec:lift}
+
+We lift the limiting potential $S_m$ once. The phase $t$ is a spatial coordinate on the solid torus, so a Hamiltonian depending on this phase defines an autonomous three-dimensional field.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+\emph{The downstream Hamiltonian.}
+On the idle closed interval $J$ choose a computable smooth step $\tau(t)$ from zero to one, constant near its ends. The path $\Psi_{\tau(t)S_m}$ has Hamiltonian, in final coordinates $(u,v)$,
+\begin{equation}\label{eq:pulse}
+ K_m(t,u,v)=\tau'(t)S_m(x,v),\qquad
+ u=x+\tau(t)(S_m)_v(x,v).
+\end{equation}
+For the verification write $S=S_m$, $D_*=1+\tau S_{xv}$. At fixed initial $(x,y)$, differentiation of \eqref{eq:gen} with $\tau S$ in place of $S$ gives
+\[
+ \dot v=-\tau' S_x/D_*,\qquad
+ \dot u=\tau' S_v+\tau S_{vv}\dot v .
+\]
+At fixed $t$, $x_u=1/D_*$ and $(\partial_v x)_u=-\tau S_{vv}/D_*$. Thus $(K_m)_u=\tau'S_x/D_*$ and $(K_m)_v=\tau'(S_v-\tau S_x S_{vv}/D_*)$. These are precisely $\dot v=-(K_m)_u$ and $\dot u=(K_m)_v$. The old pulse therefore acts first and the new one second, giving $\Psi_{S_m}\circ f$ in the original page coordinates.
+
+The inverse $x=x(t,u,v)$ is computable with all derivatives as in Section~\ref{sec:local}. It preserves the $x$-interval of $W$ for each interior $v$, since the map in $x$ is increasing and fixes its endpoints. Thus $K_m$ vanishes off $\overline W$ and, by the flat boundary jets of $S_m$, is flat along $\partial W$. Also $\tau'$ vanishes near $\partial J$. Extension by zero gives a smooth Hamiltonian supported in $J\times\overline W$, and $K_m\to0$ smoothly by \eqref{eq:pulse} and $D_*\ge1/2$.
+
+\emph{A field preserving the original volume.}
+Extend $\beta_m=\alpha+K_m\,dt$ by $\alpha$ off the torus. Define $Y_m$ uniquely by
+\begin{equation}\label{eq:volume}
+ \iota_{Y_m}\Omega=d\beta_m .
+\end{equation}
+Since $d^2=0$, the Lie derivative $\mathcal L_{Y_m}\Omega=0$. Also $s_m:=\beta_m(Y_m)$ satisfies $\beta_m\wedge d\beta_m=s_m\Omega$ by contraction. As $K_m\to0$, we have $Y_m\to X$ smoothly and $s_m\to1$. For $s_m>0$, $\beta_m$ is contact and $Y_m=s_m R_{\beta_m}$: its line annihilates $d\beta_m$ and evaluation on $\beta_m$ fixes the normalization. In the torus this is the positive suspension direction from \eqref{eq:suspend} with $H+K_m$ in place of $H$. The phase increases, the solid torus stays invariant, and positive rescaling leaves its oriented return map $F_m$ unchanged. Off the indicated slab \eqref{eq:volume} gives exactly $X$.
+
+\emph{A nearby metric.}
+Etnyre and Ghrist show that any nonzero rescaling of a Reeb field is a rotational Beltrami field for some Riemannian metric \cite[Theorem 2.1]{eg}. Here the volume is prescribed and the metric must approach the given $g$. For $s_m>0$ put $\beta=\beta_m$, $Y=Y_m$, $s=s_m$ and set
+\begin{align}
+ P v &=v-\beta(v)Y/s,\qquad
+ g_* =s^{-1}\beta\otimes\beta+g(P\,\cdot,P\,\cdot), \notag\\
+ g_m &=s^{-1}\beta\otimes\beta+
+          \frac{\Omega}{\operatorname{vol}_{g_*}}\,
+          g(P\,\cdot,P\,\cdot).                                      \label{eq:metric}
+\end{align}
+The projection $P$ kills $Y$ and is the identity on $\ker\beta$. In the splitting $\R Y\oplus\ker\beta$, $g_*$ is positive, has squared length $s$ on $Y$, and makes the summands orthogonal. Scaling the metric on that two-plane by a factor $a>0$ multiplies the three-dimensional determinant by $a^2$ and the volume by $a$. Thus $g_m(Y,\cdot)=\beta$ and $\operatorname{vol}_{g_m}=\Omega$. By the definition of curl and \eqref{eq:volume},
+\[
+ \iota_{\operatorname{curl}_{g_m}Y}\Omega=d(g_m(Y,\cdot))=d\beta
+ =\iota_Y\Omega.
+\]
+It follows that $\operatorname{curl}_{g_m}Y=Y$. The metric identity
+$g_m(\nabla_Y Y,\cdot)=\iota_Y d\beta+\tfrac12 d|Y|_{g_m}^2$ follows by expanding $d\beta$ with the torsion-free metric connection. Its contraction term vanishes, so pressure $-|Y|_{g_m}^2/2$ gives the stationary momentum equation. This field is steady Euler for a metric $C^k$-close to $g$ with the same volume form once $m$ is chosen below.
+
+At $\beta=\alpha$, $s=1$ and $P$ is the $g$-orthogonal projection along $X$. Equation~\eqref{eq:metric} then recovers $g$ exactly. In particular both $Y_m=X$ and $g_m=g$ off the slab, including the collar of $\overline U$ and of all the input points. The formulas involve differentiation, positive division and square roots of positive determinants. They compute $g_m$ with all derivatives after strict positivity is certified, and give $g_m\to g$ smoothly. This argument uses exactly \eqref{eq:adapted} for the starting metric.
+
+\emph{Choosing the perturbation and deciding.}
+On input $(k,\delta)$, interleave the searches for $m=1,2,\ldots$. For each $m$ first certify $\min_{S^3}s_m>0$ by compact derivative approximations. Only then compute $g_m$ and test strict upper bounds for $\|Y_m-X\|_{C^k}$ and $\|g_m-g\|_{C^k}$ against $\delta$ in the specified atlas. All sufficiently large $m$ pass, by smooth convergence. Fix the order of all finite search operations and use the first certified index in that order. This outputs names for $(Y,g')=(Y_m,g_m)$ as a function of $(k,\delta)$ alone.
+
+On input $(k,\delta,n)$ recover the same $m$, compute the rational pair $z_n$ from \eqref{eq:encoding}, and retrieve its cycle under $F_m$ from Theorem~\ref{th:disk}. Return yes exactly when some vertex belongs to $B$. The membership test uses only exact rational arithmetic. Equality to an edge fails the strict comparison for that box, and any other box in the union is still tested.
+
+To see that this decides the continuous-time question, each cycle vertex in $B$ gives a section crossing already in $U$. Conversely, every visit to $U$ belongs to an idle collar segment with constant disk coordinate in $B$. A visit just before a section crossing gives a future crossing in $B$. A visit on the other side gives the preceding crossing, which occurs at nonnegative time since the particle started on the section. This also covers time zero. Positive phase speed on the compact invariant torus makes every circuit take finite time. The cycle therefore accounts for the whole forward orbit, proving the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+For the same choice of $Y$ there is a single decision algorithm on $(k,\delta,z,B')$, where $z$ is any rational point of $W$ and $B'$ is any finite union of rational open rectangles in the page. It decides whether the forward orbit of $\Phi z$ enters the collar thickening of $\Phi B'$ as in \eqref{eq:target}. This includes all finite-tape configuration points of the simulator, with the fixed halting detector of \cite[Remark 5.4]{cmpp}.
+\end{corollary}
+\begin{proof}
+The choice of $m$ uses neither the queried point nor the detector. Theorem~\ref{th:disk} returns the rational cycle of $z$. Test every vertex against every rectangle of $B'$ by rational inequalities. The collar argument in the proof above applies with $B'$ in place of $B$. Every finite tape has two eventually blank coordinate words, giving rational coordinates by \eqref{eq:encoding}. Hence the test includes the program points compiled from finite input tapes in \cite[Theorems 5.2 and 6.1]{cmpp}.
+\end{proof}

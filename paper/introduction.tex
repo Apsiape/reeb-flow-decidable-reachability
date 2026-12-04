@@ -1,0 +1,83 @@
+\rightskip=0pt plus 1fil\relax
+\section{Can small perturbations make a readout decidable?}\label{sec:intro}
+\rightskip=0pt\relax
+
+Cardona, Miranda, Peralta-Salas and Presas constructed a steady Euler flow on a Riemannian three-sphere in which a program point reaches a fixed region exactly when the program halts \cite[Theorems 5.2 and 6.1, Remark 5.4]{cmpp}. They say their disk map “does not retain its computational power after an arbitrarily small perturbation” \cite[Remark 5.3]{cmpp}. Cardona, Miranda and Peralta-Salas's survey invokes the impossibility of constructing “Turing-complete systems on compact spaces that are robust under perturbations” \cite[\S6, before Open Problem 4]{survey}. Both cite a theorem that allows fresh errors along trajectories \cite{bgh}, and neither exhibits a perturbed flow. Which perturbations of the flow itself make its particle queries decidable, and does the answer depend on the flow?
+
+For every computable contact form on a closed three-manifold and every computable disk transverse to its Reeb flow, arbitrarily small perturbations put every rational point of the disk on a periodic orbit, and one algorithm decides for all of them whether the orbit enters a given finite union of rational coordinate boxes (Theorem~\ref{th:general}). The perturbed field is steady Euler with the original volume for a nearby metric. For the Turing-complete flow the perturbations can equal the original field near all the inputs and the target, changing the dynamics and not the data (Theorem~\ref{th:main}). Theorem~\ref{th:general} trades this locality for generality, and Theorem~\ref{th:main} does not follow from it. For this flow and its encoding, the two results make Remark 5.3 of \cite{cmpp} precise and effective.
+
+An orbit may hit or miss regardless of whether its program halts. Universality under another encoding remains possible, neither theorem keeps the Euler metric fixed, and in the general case we do not know whether the form can be kept unchanged on a collar of the disk. Forms with a decidable readout are dense, but we do not know whether they are generic, and we give no robustness result for the new readout and no bounds on periods or decision time.
+
+A general Reeb flow need not have a global section. Irie's closing lemma creates a periodic orbit near a given input by an arbitrarily small change of the form \cite{irie}, and a small conjugation moves it through the input. If the orbit touches the boundary of the target only at the input, nondegeneracy lets a further conjugation push the next return into the target, and closing again keeps that hit. Rational pins at the other crossings of the disk let the algorithm recognize later inputs on earlier orbits, and summable budgets keep every recorded orbit exact in the limit. The closing lemma is not constructive; it is used only to show that a finite certificate of strict inequalities exists, and the algorithm searches for one. In the Turing-complete flow the circuit has an idle stretch, where a Hamiltonian closes a cycle of rational points through each input and keeps earlier cycles exact.
+
+\paragraph{Data and readout.}
+Let $M$ be a closed three-manifold with a finite computable atlas: charts onto open rational boxes with computably smooth transition maps, and a cover by compact rational coordinate boxes (Section~\ref{sec:certified}). Every closed three-manifold that carries a contact form admits such an atlas: it is orientable, so by the Lickorish--Wallace theorem it is obtained from $S^3$ by integral surgery on a link \cite{lickorish,wallace}, and a link with rational polynomial coordinates, computable tubular coordinates and integer gluing matrices give one. The $C^k$ norm of a tensor is the maximum over these boxes of the suprema of its components' derivatives through order $k$. To output a smooth form, field or metric means to give an algorithm producing uniform approximations of any finite list of these derivatives to any requested accuracy. Let $\alpha$ be a computable contact form, $X=R_\alpha$ its Reeb field, $\Omega=\alpha\wedge d\alpha$, and $g$ a computable metric with $g(X,\cdot)=\alpha$ and $\operatorname{vol}_g=\Omega$. Such metrics exist and are computable (Section~\ref{sec:certified}).
+
+An \emph{input disk} is a computably smooth embedding $\sigma$ of an open disk of radius greater than one into $M$, transverse to $X$ on the closed unit disk $\overline{\mathbb D}$. Let $p_n=\sigma(z_n)$ for a uniformly computable sequence of rational points $z_n\in\overline{\mathbb D}$. The target $U$ is a finite union of open rational boxes in charts, each with its closure inside its chart. For a field $Z$ put
+\[
+ R(Z)=\{n\in\N:\ \varphi_Z^s(p_n)\in U\ \text{for some }s\ge0\}.
+\]
+Time zero counts, following the forward-orbit convention of \cite[Theorem 5.2]{cmpp}. An algorithm for $R(Z)$ must terminate even if the orbit never enters $U$. Throughout, $\operatorname{curl}_{g}$ is defined by $\iota_{\operatorname{curl}_g Y}\operatorname{vol}_g=d(g(Y,\cdot))$. One perturbation, computed from the accuracy alone, decides every rational input.
+
+\begin{mainthm}\label{th:general}
+There is an algorithm that, on input an integer $k\ge1$ and a rational $\delta>0$, outputs names of a contact form $\beta$, a field $Y$ and a metric $g'$ on $M$ satisfying
+\begin{gather*}
+ \|\beta-\alpha\|_{C^{k+1}}<\delta,\qquad \|Y-X\|_{C^k}<\delta,\qquad \|g'-g\|_{C^k}<\delta,\\
+ \iota_Y\Omega=d\beta,\qquad \operatorname{vol}_{g'}=\Omega,\qquad \operatorname{curl}_{g'}Y=Y .
+\end{gather*}
+The field $Y$ is a positive multiple of $R_\beta$, and $\sigma(z)$ lies on a periodic orbit of $Y$ for every $z\in\overline{\mathbb D}\cap\Q^2$. There is an algorithm that, on input $(k,\delta,n)$, decides whether $n\in R(Y)$ for the field $Y$ output on $(k,\delta)$.
+\end{mainthm}
+
+The form $\beta$ does not depend on the inputs, since the construction treats every rational point of the disk. Both algorithms are uniform in names of the data. Computable contact forms are dense, so every contact form on $M$ whose Reeb field is transverse to $\sigma$ has arbitrarily close computable perturbations with a decidable readout for this disk and target (Remark~\ref{rem:dense}). The same construction applies to nowhere vanishing Beltrami flows with a nonzero constant factor.
+
+\begin{corollary}\label{cor:beltrami}
+Let $X$ be a computable nowhere vanishing field and $g$ a computable metric on an oriented $M$ with $\operatorname{curl}_gX=\lambda X$ for a constant $\lambda\ne0$, and let $\sigma$, $(z_n)$ and $U$ be as above with $\sigma$ transverse to $X$. There is an algorithm that, on input $(k,\delta)$, outputs names of a field $Y$ and a metric $g'$ with
+\[
+ \|Y-X\|_{C^k}<\delta,\quad \|g'-g\|_{C^k}<\delta,\qquad \operatorname{vol}_{g'}=\operatorname{vol}_g,\quad \operatorname{curl}_{g'}Y=\lambda Y,
+\]
+and an algorithm that, on input $(k,\delta,n)$, decides whether $n\in R(Y)$.
+\end{corollary}
+
+The construction behind Theorem~\ref{th:general} may change the form near the inputs and near the boundary of the target. For the flow of \cite{cmpp} we keep the inputs and the target untouched. Write $D_0=\{0\}\times D$ for the disk in phase coordinates $t\in\R/\Z$, and $\Phi$ for its coordinate embedding. Let $p_n$ encode program $n$, and let $U$ be the original open flow-box about the halting region in $D_0$.
+
+Theorem~\ref{th:main} takes $M=S^3$ and applies to any computably smooth realization of the following kind. The reversible disk simulator $f$ is compactly supported in a rational coordinate square $W\Subset D$ and has rational finite-tape inputs and a finite rational rectangle detector. It is the return map of the computable Hamiltonian suspension $\alpha=(C+H)\,dt+\lambda$ of Section~\ref{sec:center}, glued to a scaled standard contact form on $S^3$, with a free phase interval after the simulation and a free collar at phase zero. Write $X=R_\alpha$ for its Reeb field. Fix \emph{any} computably smooth metric $g$ such that
+\begin{equation}\label{eq:adapted}
+ g(X,\cdot)=\alpha,\qquad \operatorname{vol}_g=\alpha\wedge d\alpha=:\Omega .
+\end{equation}
+Lemma~E and Section~\ref{sec:center} construct these data. One choice of field and metric decides the entire family at a prescribed accuracy.
+
+\begin{mainthm}\label{th:main}
+There is an algorithm that, on input an integer $k\ge1$ and a rational $\delta>0$, outputs names of a smooth field $Y$ and a smooth metric $g'$ on $S^3$ satisfying
+\[
+ \|Y-X\|_{C^k}<\delta,\quad \|g'-g\|_{C^k}<\delta,\qquad
+ \operatorname{vol}_{g'}=\Omega,\quad \operatorname{curl}_{g'}Y=Y .
+\]
+In suspension coordinates $\supp(Y-X)\subset J\times\overline W$ for a fixed closed phase interval $J$ downstream of the simulation. Thus $Y=X$ off that slab, in particular on the fixed section collar $N=\{|t|<c\}\times D^\circ$ containing $\overline{\{p_n:n\in\N\}}$ and $\overline U$. There is an algorithm that, on input $(k,\delta,n)$, decides whether $n\in R(Y)$ for the field $Y$ output on $(k,\delta)$.
+\end{mainthm}
+
+Theorem~\ref{th:general} applies to the same flow with any input disk and box target of the kind above, but its construction may change the field near the inputs and near the boundary of the target. Theorem~\ref{th:main} instead uses the idle stretch built into this construction, which a general Reeb flow does not have, so it does not follow from Theorem~\ref{th:general}. In the terminology of \cite[Definition 2.2]{cmpp}, a volume-preserving field is \emph{Eulerisable} if a metric renders it stationary Euler. In both theorems the metric is $C^k$-close to $g$ with the same volume form, so each perturbed field is volume-preserving and Eulerisable ($\operatorname{curl}_{g'}Y=Y$ and $\operatorname{vol}_{g'}=\Omega$ give $\operatorname{div}_\Omega Y=0$). The decidable readout therefore occurs arbitrarily close to $X$ in both classes and also among unrestricted $C^k$ fields. In Theorem~\ref{th:main} the return map changes on the Cantor set even though the field agrees with $X$ near the input points and the target.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.80cm,font=\small]
+\fill[black!5] (0,0) rectangle (.85,2.15);
+\fill[black!5] (11.65,0) rectangle (12.5,2.15);
+\fill[blue!11] (2.5,0) rectangle (5,2.15);
+\fill[teal!15] (7.25,0) rectangle (9.35,2.15);
+\draw[black!55] (0,0) rectangle (12.5,2.15);
+\draw[thick] (0,.52) -- (2.5,.52) .. controls (3.45,.52) and (4.05,1.53) .. (5,1.53) -- (7.25,1.53);
+\draw[dashed,black!55] (7.25,1.53) -- (12.5,1.53);
+\draw[thick,teal!65!black] (7.25,1.53) .. controls (7.95,1.53) and (8.6,1.06) .. (9.35,1.06) -- (12.5,1.06);
+\fill (0,.52) circle (2pt);
+\fill[teal!65!black] (12.5,1.06) circle (2pt);
+\node[above] at (3.75,2.18) {simulation};
+\node[above] at (8.30,2.18) {correction};
+\node[below] at (.44,0) {input collar};
+\node[below] at (3.75,0) {$f$};
+\node[below] at (8.30,0) {$\Psi_S$};
+\node[below] at (12.04,0) {input collar};
+\end{tikzpicture}
+\caption{One circuit of the invariant solid torus in Theorem~\ref{th:main}, cut at the input disk. The two ends are the same disk. The dashed line shows the old return. The corrected return is $\Psi_S\circ f$ and the detector occupies the same part of the disk at every crossing.}\label{fig:slab}
+\end{figure}
+
+For the fluid interpretation of Theorem~\ref{th:main}, Section~\ref{sec:center} specifies the input disk and Section~\ref{sec:lift} realizes its corrected return with the given volume. For its decision algorithm, Sections~\ref{sec:local} and~\ref{sec:cycles} can be read on their own. Their geometric input is the localized smooth closing lemma of Asaoka and Irie. Sections~\ref{sec:certified}--\ref{sec:proofA} prove Theorem~\ref{th:general} and Corollary~\ref{cor:beltrami}. From the earlier sections they use only the smooth steps and flow estimates of Lemma~E, the identities after~\eqref{eq:suspend}, the polynomial approximation in the proof of Theorem~\ref{th:disk} and the metric formula~\eqref{eq:metric}. Their geometric input is a claim in the proof of Irie's closing lemma, whose ECH machinery we use as a black box.

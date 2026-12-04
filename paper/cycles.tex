@@ -1,0 +1,42 @@
+\section{Computing rational cycles through every rational point}\label{sec:cycles}
+
+\begin{theorem}[Effective simultaneous periodicization]\label{th:disk}
+Given a computably smooth area-preserving diffeomorphism $f$ compactly supported in an open rational square $W\Subset D$, one can compute a sequence of smooth area-preserving maps $F_m\to f$ in $C^\infty$, supported in $\overline W$. One algorithm, on input $m\ge1$ and $z\in W\cap\Q^2$ given as a pair of rationals, returns the complete cycle of $z$ under $F_m$, as an ordered finite list of rational vertices.
+\end{theorem}
+
+\begin{proof}
+Fix $m\ge1$. List $W\cap\Q^2$ effectively and without repetitions. At the beginning of stage $j=0,1,\ldots$, retain a potential $S$ and a finite list of cycles of $\Psi_S\circ f$. Initially $S=0$ and the list is empty. Set
+\begin{equation}\label{eq:budget}
+ r=m+j+2,\qquad \eta=2^{-(m+j+3)}.
+\end{equation}
+If the next rational point $p$ is already a vertex, keep the potential and the list. Otherwise seek a new potential $S'$ and a new cycle starting at $p$ with $\|S'-S\|_{C^r}<\eta$. Here the norm on functions is the maximum of the suprema of all partial derivatives of order at most $r$, including order zero.
+
+\emph{Finite candidates.}
+Enumerate finite lists $p=a_0,a_1,\ldots,a_{\ell-1}$ in $W\cap\Q^2$, including lists of length one. Check by exact rational comparisons that these vertices are pairwise distinct and disjoint from the old ones. Append the proposed cyclic arrows $a_i\mapsto a_{i+1\bmod\ell}$ to all old arrows. For each arrow compute the site $\xi_i$ and required gradient $w_i$ in \eqref{eq:arrow}, using the fixed base map $f$. The sites and gradients are computable reals, even when $f$ sends a rational vertex to an irrational point.
+
+Enumerate positive rational radii $\rho_i$ and test strict containment in $W$ and strict separation of the closed disks about $\xi_i$ with those radii. With strict inequalities these tests succeed at a finite precision whenever true. Coincident sites never pass. Also enumerate trial functions $T$, smooth and compactly supported in $W$. One suitable family consists of rational polynomials times computable smooth cutoffs equal to one on successive concentric closed squares exhausting $W$. This family is dense for compactly supported smooth targets in any finite $C^r$ norm. Indeed choose the cutoff one on the target support. On the closed outer square, tensor Bernstein polynomials approximate the target with all partial derivatives through order $r$: the derivative formula in each coordinate replaces coefficients by scaled finite differences, which are averages of the corresponding derivatives on cells of shrinking size. Uniform continuity gives convergence of these coefficients to sampled derivatives, and the Bernstein averages converge uniformly by concentration of their binomial weights. For the latter, the weights at distance at least $h$ from the argument have sum at most $1/(4nh^2)$ in degree $n$ on $[0,1]$, by their variance. Rescale to the outer square, approximate the finitely many coefficients by rationals, and multiply by the fixed cutoff. The product rule bounds the resulting error.
+
+Take a fixed computable smooth bump $\chi$ supported in the unit disk and equal to one near the origin, obtained using the smooth step from Lemma E on the squared radius. Set
+\begin{equation}\label{eq:repair}
+ S'(z)=T(z)+\sum_i
+ \chi\big((z-\xi_i)/\rho_i\big)\,
+       \big(w_i-\nabla T(\xi_i)\big)\cdot(z-\xi_i).
+\end{equation}
+The gradient contributed at $\xi_i$ is exactly $w_i-\nabla T(\xi_i)$, and other summands vanish there. Every listed arrow is therefore imposed by construction. All derivatives of $S'$ can be computed, with compact support in $W$. Certify the strict norm test $\|S'-S\|_{C^r}<\eta$ by uniform upper estimates on the closed square. For instance obtain uniform approximations to the derivatives, with a common modulus on that square, and take mesh maxima plus the uniform and mesh errors. Compactness and the derivative names supply such bounds. Refine all strict tests for all candidates in parallel, taking the earliest success in a fixed ordering of computation steps. A nonterminating test cannot block another candidate.
+
+\emph{Termination.}
+Lemma~\ref{lem:prescribe} produces a map as smoothly close to the old map as necessary, with a new cycle through $p$ and all old arrows intact. Compose with $f^{-1}$ and use the converse chart of Section~\ref{sec:local}. Both its availability and continuity hold on a neighborhood of the current mixed-coordinate map, by the strict derivative bound in \eqref{eq:gen}. We obtain an actual smooth potential $S_*$ compactly supported in $W$ with $\|S_*-S\|_{C^r}<\eta/2$. Use the least period of $p$ in this map. All new vertices are distinct and miss the old ones, and all mixed sites of the combined list are distinct interior points. Fix permitted rational radii with positive slack \emph{at these actual sites}.
+
+Keep $p$ and all old vertices exact. Approximate the remaining new vertices by rational points of $W$. Sites and required gradients move continuously, so the same radii still pass and all vertex tests still hold. Choose trial functions converging to $S_*$ in $C^r$. Each discrepancy $w_i-\nabla T(\xi_i)$ tends to zero as the vertex and trial approximations improve. At the already fixed radii, all $C^r$ norms of the translated cutoff-linear factors for unit discrepancy are bounded. There are finitely many sites. Hence the repaired potentials in \eqref{eq:repair} approach $S_*$ in $C^r$. Some candidate has $\|S'-S\|_{C^r}<\eta$ with room to spare. This proves termination without asking whether two computable real orbit points coincide.
+
+\emph{The limit.}
+The budgets in \eqref{eq:budget} sum to $2^{-(m+2)}\le1/8$, so every accepted potential stays within the mixed-derivative bound, as used inductively above. Let $S_m$ be the limit for this $m$. To compute the tail in order $a$, start summing at a stage $j_0$ with $m+j_0+2\ge a$. The remaining $C^a$ norm is bounded by $2^{-(m+j_0+2)}$. This provides derivative names for $S_m$ uniformly in $m,a$. It vanishes off $\overline W$, with every derivative zero on the boundary. Also
+\[
+ \|S_m\|_{C^a}\le 2^{-(m+2)}\qquad(m\ge1,\ m\ge a-2).
+\]
+Thus $S_m\to0$ smoothly. Equation~\eqref{eq:gen} defines $F_m=\Psi_{S_m}\circ f$ with the stated convergence, support and area preservation. The same contraction and derivative formulas apply to the limit.
+
+An arrow retains exactly the same site and required gradient at all later stages. It holds in the $C^1$ limit. To find the cycle of a rational query, repeat the deterministic stages until that vertex appears, at latest at its own stage. Return the recorded cycle in its cyclic order beginning at the query. Distinctness of the vertices and exactness of the last arrow back to the start give the full cycle.
+\end{proof}
+
+The change drives the displacement $F_m^\ell(z)-z$ to zero for an appropriate $\ell$ at each rational input. This works even for a cycle passing through a detector edge. For comparison, if $d_B=\min(1,\operatorname{dist}(\,\cdot\,,D\setminus B))$, the computable series $\sum_{j\ge0}2^{-j-1}d_B(f^j z)$ is positive exactly at a hit. Its geometric tail gives effective approximation, but a miss leaves the value exactly zero. The cycle method decides by exact rational comparisons with the open rectangle sides, without requiring a positive margin. Computable real estimates enter the construction of the cycle list. No numerical integration certifies equality of any orbit points.

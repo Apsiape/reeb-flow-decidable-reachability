@@ -1,0 +1,35 @@
+\section{What is robust under a change of dynamics?}\label{sec:related}
+
+Remark 5.3 of the PNAS paper of Cardona et al.\ \cite{cmpp} first recalls Moore's observation on disk maps of generalized shifts, “Any perturbation destroys an infinite amount of cells of the tape,” and continues:
+\begin{quote}\small
+“Actually, it can be shown (29) that it is not possible to robustly simulate a universal Turing machine on a compact space. More precisely, ref. 29 shows that there is no smooth map or smooth ODE on the cube $[0,1]^d$, which is Turing complete and robust (with a reasonable definition). In particular, the Turing-complete diffeomorphism that we construct in Theorem 5.2 does not retain its computational power after an arbitrarily small perturbation.”
+\end{quote}
+In Section~6 of \emph{Towards a fluid computer}, immediately before Open Problem~4, Cardona, Miranda and Peralta-Salas write \cite{survey}:
+\begin{quote}\small
+“Since it is impossible [3] to construct Turing-complete systems on compact spaces that are robust under perturbations, this means that adding viscosity to the system can destroy its computational power.”
+\end{quote}
+Reference 29 in the paper and reference 3 in the survey are both \cite{bgh}. In an overview of 2021 the same three authors construct, on any contact three-manifold, a Reeb field for which periodicity of the orbits through explicit points is undecidable \cite[Corollary 3.7]{mirror}. When those points are rational points of a computable transverse disk, the forms of Theorem~\ref{th:general} and Remark~\ref{rem:dense} put all of them on periodic orbits.
+
+Moore encoded machines by generalized shifts \cite[pp.~2355--2357]{moore}. The tape is a pair of Cantor coordinates. Koiran and Moore gave closed-form analytic maps that simulate machines in one and two dimensions \cite[pp.~217--218]{km}. For fluids, two kinds of trajectory carry information. Tao's embedding theorem realizes an energy-preserving quadratic ODE in a finite-dimensional space of Euler \emph{velocity fields} on a suitable compact manifold \cite[Theorem 1.1]{tao}. In the sphere construction the velocity field is stationary and each computation follows a \emph{particle}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.31\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+System & What may change & What is decided or preserved\\
+\midrule
+Bounded language recognizer \cite{bgh} & An error at each step or time & Robust recognition implies decidability.\\[.3em]
+Noncomputable sink basin \cite{gzold,gz} & The map or vector field in a $C^1$ neighborhood & The continued sink still has a noncomputable basin.\\[.3em]
+Euclidean fluid computer \cite{cmp} & A decaying error in the planar simulation & The simulation survives and admits an entire approximation.\\[.3em]
+Theorem~\ref{th:general} & One nearby contact form, its Beltrami field and a nearby metric & All rational queries from a transverse disk to a box target are decided together.\\[.3em]
+Theorem~\ref{th:main} & One volume-preserving field equal to $X$ near the data, and a nearby metric & The original particle queries become decidable together.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bournez, Graça and Hainry permit a fresh error of size $\epsilon$ in each iterate, or an error at most $\epsilon$ in the velocity along a curve. In their recognition model an accepted word has an accepting perturbed run at every scale. For a rejected word there is a scale at which every perturbed run rejects. In their computable Lipschitz setting on a cube, robust acceptance implies a recursive language \cite[Definitions 7 and 10--12, Theorem 16]{bgh}. Failure of that robustness allows different trajectories to witness failure on different inputs. It supplies no common autonomous field with a decision procedure. Their recognizers also have accept and reject regions that a trajectory never leaves once it reaches them \cite[Definition 7]{bgh}. A volume-preserving flow on a compact manifold has no such open region that is entered from outside its closure: if $V$ is open, $\varphi^T(x)\in V$ with $x\notin\overline V$ and $\varphi^s(V)\subset V$ for $s\ge0$, then $\varphi^{-T}(V)$ contains $V$ and an open neighborhood of $x$ disjoint from $V$, so it has larger volume than $V$. Theorem 16 of \cite{bgh} therefore does not speak to readouts of the form “enters $U$” for the flows of \cite{cmpp} or of Theorems~\ref{th:general} and~\ref{th:main}, and neither their theorem nor ours implies the other.
+
+Graça and Zhong continue a sink under perturbation on unbounded Euclidean space, for a map on $\R^3$ and an ODE on $\R^7$ \cite[Theorem 2]{gzold}\cite[Theorems A and B]{gz}. Their Theorem C concerns computable basins for structurally stable planar dynamics on a compact disk. A volume-preserving flow on a compact manifold has no sink: a closed ball of positive volume in an attracting neighborhood would eventually fit inside a smaller neighborhood of the sink, of smaller volume. In lattice models an arbitrarily weak one-site field can erase an undecidable equilibrium readout, while the ordered stationary states of a noisy cellular automaton can carry the same undecidable family throughout an open ball of dynamics \cite{weak,memory}.
+
+For the Euclidean Beltrami field of Cardona, Miranda and Peralta-Salas, the planar gradient simulation survives errors bounded pointwise by a function decreasing sufficiently fast at infinity. This permits approximation by an entire function before extending to a three-dimensional Beltrami field. The widths of the coding regions have no common positive lower bound \cite[Theorems 1 and 10, \S5]{cmp}\cite[\S5.2]{survey}. On the flat three-torus the same authors simulate every tape-bounded machine robustly by a Beltrami field, and note again that robust Turing-complete systems on compact spaces cannot exist \cite[Theorem 2 and \S6]{cmp}. Irie's smooth Reeb closing theorem gives generic density of closed orbits on closed contact three-manifolds \cite[Theorem 1.1]{irie}. The disk version of Asaoka and Irie gives a periodic point in a prescribed open set \cite[Lemma 3.1]{ai}. To decide the fluid queries we need cycles through the \emph{given} points, and a way to compute their vertices. The first requirement alone is a short consequence of Irie's closing lemma: arbitrarily small changes of any contact form on a closed three-manifold put a prescribed countable set of points on periodic orbits (Corollary~\ref{cor:core}). Theorem~\ref{th:general} adds a certified, uniform and input-independent version and uses it to decide the readout.

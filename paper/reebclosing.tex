@@ -1,0 +1,63 @@
+\section{Closing a Reeb orbit through a prescribed point}\label{sec:reebclosing}
+
+In this section $b$ is a smooth contact form on $M$, not necessarily computable, and norms are those of Section~\ref{sec:intro}. The arguments prove existence. Section~\ref{sec:proofA} turns them into a terminating search.
+
+\begin{lemma}[Irie]\label{lem:irie}
+Let $O\subset M$ be a nonempty open set and $h\ge0$ a smooth function with $\supp h\subset O$ and $h\not\equiv0$. Then for some $t\in[0,1]$ the form $(1+th)b$ has a periodic Reeb orbit that meets $O$.
+\end{lemma}
+
+This is the Claim in the proof of \cite[Lemma 3.1]{irie}. There $(Y,\lambda)$ is a closed contact three-manifold, $U\subset Y$ a nonempty open set, and $h\in C^\infty(Y,\R_{\ge0})$ satisfies $\supp h\subset U$, $\|h\|_{C^\infty}<\varepsilon$ and $h\not\equiv0$. The Claim reads:
+\begin{quote}\small
+“There exist $t\in[0,1]$ and $\gamma\in\mathcal P(Y,(1+th)\lambda)$ which intersects $U$.”
+\end{quote}
+Here $\mathcal P(Y,\lambda)$ is the set of periodic Reeb orbits, multiple covers included. Its proof uses only $h\ge0$, $h\not\equiv0$ and $\supp h\subset U$. If the Claim failed, the Reeb fields of $\lambda$ and $(1+th)\lambda$ would agree off $U$, and no periodic orbit of $(1+th)\lambda$ would meet $U$, so the periodic orbits and their periods would not depend on $t$. The ECH spectral invariants of $(1+th)\lambda$ vary continuously with $t$ and take values in the closed null set of finite sums of periods, so they would be constant. By \cite[Corollary 2.6]{irie}, which rests on the volume theorem of Cristofaro-Gardiner, Hutchings and Ramos \cite{cghr} quoted there as Theorem 2.5, the contact volumes of $\lambda$ and $(1+h)\lambda$ would then agree. But the volume increases strictly. Lemma 3.1 itself states: “For any nonempty open set $U$ in $Y$ and $\varepsilon>0$, there exists $f\in C^\infty(Y)$ such that $\|f-1\|_{C^\infty}<\varepsilon$ and there exists nondegenerate $\gamma\in\mathcal P(Y,f\lambda)$ which intersects $U$.” Its proof takes $f=e^g(1+th)$ with $g$ and $dg$ vanishing on the image of $\gamma$, a factor that is not localized. We use only the Claim, and make the orbit nondegenerate by a perturbation with prescribed support.
+
+\begin{lemma}[nondegeneracy]\label{lem:nondeg}
+Let $\Lambda$ be a simple periodic orbit of $R_b$ and $V$ an open set meeting $\Lambda$. For every $\ell$ and $\epsilon>0$ there is a contact form $b'$ with $\|b'-b\|_{C^\ell}<\epsilon$ and $b'-b$ compactly supported in $V$, for which $\Lambda$, with the same parametrization, is a nondegenerate periodic orbit.
+\end{lemma}
+
+\begin{proof}
+Let $x_0\in\Lambda\cap V$ and choose a small disk $\Sigma$ through $x_0$ transverse to $R_b$. For small $\tau>0$ the map $(t,a)\mapsto\varphi^t_{R_b}(a)$ is a diffeomorphism from $(-\tau,\tau)\times\Sigma$ onto a neighborhood of $x_0$ in $V$. In these coordinates $R_b=\partial_t$, and $b(R_b)=1$ and $\mathcal L_{R_b}b=0$ give $b=dt+\lambda_\Sigma$, with $\lambda_\Sigma$ pulled back from $\Sigma$. Since $b$ is contact, $d\lambda_\Sigma$ is an area form. Choose coordinates $z=(x,y)$ on $\Sigma$ centred at $x_0$ with $d\lambda_\Sigma=dx\wedge dy$. Then $\lambda_\Sigma-\lambda$ is closed, where $\lambda=(x\,dy-y\,dx)/2$ as in~\eqref{eq:suspend}, hence equal to $d\phi$ on a disk, and the coordinate $t+\phi(z)$ in place of $t$ gives $b=dt+\lambda$ with $R_b=\partial_t$. The orbit $\Lambda$ is embedded, so after shrinking we obtain a box $(-\tau,\tau)\times\{|z|<\rho\}$ in $V$ meeting $\Lambda$ only in the arc $z=0$.
+
+Let $\varpi$ be a smooth function supported in $(-\tau/2,\tau/2)$ with $\int\varpi=1$, let $\psi$ be supported in $\{|z|<\rho/2\}$ and equal to one near $0$, and for a symmetric $2\times2$ matrix $S$ put $K=\varpi(t)\psi(z)\,z^{\mathsf T}Sz/2$ and $b'=b+K\,dt$ in the box, $b'=b$ elsewhere. This is the form~\eqref{eq:suspend} with $C=1$ and $H=K$. As computed there, $R_{b'}$ is a positive multiple of $\partial_t+V_K$ with $\iota_{V_K}(dx\wedge dy)=d_zK$, and $b'\wedge db'=(1+K+\lambda(V_K))\,dt\wedge dx\wedge dy$ is positive for small $S$. On $z=0$ both $K$ and $d_zK$ vanish, so $R_{b'}=\partial_t$ there and $\Lambda$ keeps its parametrization. Near $z=0$, $V_K=\varpi(t)JSz$ with $J=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$. The linear equation $\dot z=\varpi(t)JSz$ shows that the transit of $b'$ from the slice $t=-\tau/2$ to the slice $t=\tau/2$ has derivative $\exp(JS)$ at $z=0$, while that of $b$ is the identity. The support of $K$ is compact and meets $\Lambda$ only inside this transit, so the two fields agree near the rest of $\Lambda$. In the coordinates $z$ on the slice $t=-\tau/2$ the linearized return maps therefore satisfy $P_{b'}=P_b\exp(JS)$, both in $\mathrm{SL}(2,\R)$.
+
+The map $S\mapsto JS$ is a bijection from symmetric matrices onto trace-zero matrices. Put $A=P_b$. If $\operatorname{tr}A\ne2$ take $S=0$. If $\operatorname{tr}A=2$ and $A\ne I$, then $A$ is not scalar, so $\operatorname{tr}(AX)\ne0$ for some trace-zero $X$, and $\operatorname{tr}(A\exp(\varepsilon X))=2+\varepsilon\operatorname{tr}(AX)+O(\varepsilon^2)\ne2$ for small $\varepsilon\ne0$. If $A=I$, take $X=\operatorname{diag}(1,-1)$, so that $\operatorname{tr}\exp(\varepsilon X)=2\cosh\varepsilon>2$. In each case $S=J^{-1}\varepsilon X$ is arbitrarily small, and $\|b'-b\|_{C^\ell}\le\mathrm{const}\cdot|S|$ for the fixed box and cutoffs.
+\end{proof}
+
+\begin{lemma}[closing through a point]\label{lem:relclose}
+Let $\Gamma$ be a finite union of periodic orbits of $R_b$ and $p\in M\setminus\Gamma$. For every $\ell\ge1$ and $\epsilon>0$ there is a contact form $b'$ with $\|b'-b\|_{C^\ell}<\epsilon$ and $b'-b$ supported in a compact subset of $M\setminus\Gamma$, for which the orbit of $p$ is simple, periodic and nondegenerate.
+\end{lemma}
+
+\begin{proof}
+Choose a chart $\kappa$ about $p$ and closed rational boxes $Q^\circ\subset\operatorname{int}Q$ with $\kappa(p)\in\operatorname{int}Q^\circ$ and $\kappa^{-1}(Q)\cap\Gamma=\varnothing$, and let $H_w$ be the translations of Lemma~\ref{lem:translation}. Put $\epsilon'=\min(\epsilon/3,1)$. By Lemma~\ref{lem:translation}(iii) choose $r>0$ such that the coordinate ball $\{|u-\kappa(p)|<r\}$ lies in $\operatorname{int}Q^\circ$ and $\|(H_w)_*c-c\|_{C^\ell}<\epsilon/3$ whenever $|w|<r$ and $\|c-b\|_{C^{\ell+1}}\le1$. Let $O$ be the corresponding ball about $p$. These choices come first.
+
+Choose $h\ge0$ with $\supp h\subset O$, $h\not\equiv0$ and $\|hb\|_{C^{\ell+1}}<\epsilon'$. By Lemma~\ref{lem:irie} there are $t\in[0,1]$ and a periodic orbit of $b_1=(1+th)b$ meeting $O$. Then $b_1$ is contact, $\|b_1-b\|_{C^{\ell+1}}<\epsilon'$, and $b_1=b$ near $\Gamma$, so $\Gamma$ still consists of periodic orbits. Let $\Lambda_1$ be the simple orbit underlying the new one and $q\in \Lambda_1\cap O$. Distinct orbits are disjoint, and $\Lambda_1$ meets $O$ while $\Gamma$ does not, so $\Lambda_1\cap\Gamma=\varnothing$. Lemma~\ref{lem:nondeg}, applied in a small ball about a point of $\Lambda_1$ with closure disjoint from $\Gamma$, gives $b_2$ with $\|b_2-b\|_{C^{\ell+1}}<\epsilon'$ for which $\Lambda_1$ is nondegenerate. Put $w=\kappa(p)-\kappa(q)$ and $b'=(H_w)_*b_2$. The segment from $\kappa(q)$ to $\kappa(p)$ lies in the ball, so $H_w(q)=p$ by Lemma~\ref{lem:translation}(ii). By Lemma~\ref{lem:translation}(iv), $H_w(\Lambda_1)$ is a periodic orbit of $b'$ through $p$, simple and nondegenerate because conjugation preserves periods and conjugates the linearized returns. Finally $\|b'-b\|_{C^\ell}<\epsilon/3+\epsilon'<\epsilon$, and the three changes are supported in $\overline O$, in the small ball and in $\kappa^{-1}(Q)$, all disjoint from $\Gamma$.
+\end{proof}
+
+Without the algorithmic requirements, this lemma already puts any countable set of points on periodic orbits. We record this short consequence of Irie's lemma, which is the non-effective core of Theorem~\ref{th:general}.
+
+\begin{corollary}\label{cor:core}
+Let $b$ be a contact form on a closed three-manifold $M$ and $Z\subset M$ a countable set. Every neighborhood of $b$ in the $C^\infty$ topology contains a contact form for which every point of $Z$ lies on a periodic Reeb orbit.
+\end{corollary}
+
+\begin{proof}
+The neighborhood contains $\{b':\|b'-b\|_{C^{\ell_0}}<\epsilon\}$ for some $\ell_0\ge1$ and $\epsilon>0$, and we may take $\epsilon$ so small that this set consists of contact forms. Enumerate $Z=\{x_1,x_2,\ldots\}$ and start with $b_0=b$ and $\Gamma_0=\varnothing$. If $x_{j+1}\in\Gamma_j$ put $b_{j+1}=b_j$. Otherwise Lemma~\ref{lem:relclose} gives $b_{j+1}$ with $\|b_{j+1}-b_j\|_{C^{\max(\ell_0,j)}}<\epsilon2^{-j-2}$, equal to $b_j$ near $\Gamma_j$, with a periodic orbit through $x_{j+1}$, which is added to $\Gamma_j$ to form $\Gamma_{j+1}$. The sequence converges in every $C^\ell$ norm to a smooth form $\beta$ with $\|\beta-b\|_{C^{\ell_0}}\le\epsilon/2$. Every later $b_l$ equals $b_{j+1}$ on some neighborhood of an orbit added at stage $j$, so all derivatives of $b_l$ along that orbit equal those of $b_{j+1}$, and in the limit so do those of $\beta$. The Reeb field depends only on the first derivatives of the form, so the orbit is a periodic orbit of $R_\beta$.
+\end{proof}
+
+\begin{lemma}[a hit or a miss with a margin]\label{lem:hitmiss}
+Let $\Gamma$ and $p$ be as in Lemma~\ref{lem:relclose}, and let $\ell\ge2$ and $\epsilon>0$. There is a contact form $b'$ with $\|b'-b\|_{C^\ell}<\epsilon$ and $b'-b$ supported in a compact subset of $M\setminus\Gamma$, for which the orbit $\Lambda$ of $p$ is simple, periodic and nondegenerate and either meets $U$ or is disjoint from $\overline U$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:relclose} gives $b_1$ within $\epsilon/3$ with such an orbit $\Lambda_1$ through $p$. If $\Lambda_1$ meets $U$ or misses $\overline U$, put $b'=b_1$. Otherwise $\varnothing\ne \Lambda_1\cap\overline U\subset\partial U$. All translations below are those of Lemma~\ref{lem:translation}, in charts whose boxes $Q$ satisfy $\kappa^{-1}(Q)\cap\Gamma=\varnothing$.
+
+\emph{A contact point $x\ne p$.} Choose the boxes about $x$ with $p\notin\kappa^{-1}(Q)$. Since $x\in\overline U$ and $U$ is open, there is $x'\in U$ with the segment from $\kappa(x)$ to $\kappa(x')$ in $\operatorname{int}Q^\circ$ and with $w=\kappa(x')-\kappa(x)$ so small that $b'=(H_w)_*b_1$ lies within $\epsilon/3$ of $b_1$. The orbit $H_w(\Lambda_1)$ of $b'$ is simple and nondegenerate, passes through $H_w(p)=p$ and through $H_w(x)=x'\in U$.
+
+\emph{The only contact point is $p$.} Then $p\in\partial U$. Choose the boxes about $p$ and a plane $\Pi\subset\R^3$ transverse to the coordinate vector of $R_{b_1}(p)$. For small $v\in\Pi$ the segment from $\kappa(p)-v$ to $\kappa(p)$ lies in $\operatorname{int}Q^\circ$, so $H_v^{-1}(p)=\kappa^{-1}(\kappa(p)-v)$, and by Lemma~\ref{lem:translation}(iv)
+\[
+ \Theta(v,s)=H_v\big(\varphi^s_{R_{b_1}}(\kappa^{-1}(\kappa(p)-v))\big)=\varphi^s_{R_{(H_v)_*b_1}}(p)
+\]
+is the position at time $s$ of the fixed input under the conjugated flow. Let $T$ be the period of $\Lambda_1$, so $\Theta(0,T)=p$. In coordinates, $\partial_s\Theta(0,T)=R_{b_1}(p)$. Since $H_v$ is the time-one map of $\chi v$, its derivative in $v$ at $v=0$ is $\chi v$, and $\chi(p)=1$. Hence $\partial_v\Theta(0,T)v=(I-\Phi)v$ with $\Phi=D\varphi^T_{R_{b_1}}(p)$. Writing $\Phi v=Pv+c(v)R_{b_1}(p)$ for $v\in\Pi$, where $P$ represents the induced map on $T_pM/\R R_{b_1}(p)$, the image of $D\Theta(0,T)$ contains $R_{b_1}(p)$ and $(I-P)v$ modulo $R_{b_1}(p)$ for all $v\in\Pi$. Nondegeneracy makes $I-P$ invertible, so $D\Theta(0,T)$ is invertible and $\Theta$ maps every neighborhood of $(0,T)$ onto a neighborhood of $p$. As $p\in\partial U$, there are $(v,s)$ arbitrarily close to $(0,T)$ with $\Theta(v,s)\in U$ and $s>0$. Fix such a pair with $b_2=(H_v)_*b_1$ within $\epsilon/3$ of $b_1$. Then $\varphi^s_{R_{b_2}}(p)\in U$, and by continuous dependence of the flow on bounded time intervals the same holds for every form within some $\epsilon_2>0$ of $b_2$ in $C^2$. The input need not be periodic for $b_2$. Lemma~\ref{lem:relclose} applied to $b_2$ with tolerance $\min(\epsilon/3,\epsilon_2)$ in $C^\ell$ gives $b'$ whose orbit $\Lambda$ through $p$ is simple, periodic and nondegenerate, and contains $\varphi^s_{R_{b'}}(p)\in U$.
+
+In every case the changes lie within $\epsilon$ and are supported in compact sets disjoint from $\Gamma$.
+\end{proof}

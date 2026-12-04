@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+title: "Arbitrarily small perturbations make reachability from a transverse disk decidable for every Reeb flow on a closed three-manifold, and locally so for a Turing-complete Euler flow"
+version: 1.0.0
+date-released: '2026-12-04'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+keywords: ["Reeb flows", "Beltrami fields", "steady Euler flows", "Turing completeness", "decidability", "computable analysis", "closing lemma", "contact geometry", "fluid computers", "robustness"]
+abstract: "Can arbitrarily small perturbations of a conservative flow make its particle queries decidable? Cardona, Miranda, Peralta-Salas and Presas built a steady Euler flow X on a Riemannian three-sphere in which the orbit of an explicit point p_n enters a fixed open set U exactly when program n halts. We show that such perturbations exist for every Reeb flow on a closed three-manifold: given a computable contact form, a computable disk transverse to its Reeb flow and a finite union of rational coordinate boxes, one algorithm outputs contact forms arbitrarily close in every C^k norm, and a second decides for every rational point of the disk whether its forward orbit enters the boxes. The perturbed flow is steady Euler, with the original volume, for a nearby metric, and nowhere vanishing Beltrami flows with a nonzero constant factor are covered too. For a computable realization of the Turing-complete flow, the perturbation can also equal X near all the inputs and the target. The general result trades this locality for generality, and the local one does not follow from it. We do not show that the perturbed flows lose universality under other encodings."
