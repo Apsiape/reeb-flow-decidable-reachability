@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Arbitrarily small perturbations make reachability from a transverse disk decidable for every Reeb flow on a closed three-manifold, and locally so for a Turing-complete Euler flow"
 version: 1.0.0
+doi: "10.5281/zenodo.24827486"
 date-released: '2026-12-04'
 license: CC-BY-4.0
 authors:
